@@ -1,0 +1,29 @@
+{
+  "name": "carepilot",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web,worker -c cyan,magenta,yellow \"npm run dev -w @carepilot/api\" \"npm run dev -w @carepilot/web\" \"npm run dev -w @carepilot/worker\"",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "migrate": "npm run migrate -w @carepilot/api",
+    "seed": "npm run seed -w @carepilot/api"
+    ,"smart40": "npm run smart40 -w @carepilot/testing"
+  },
+  "dependencies": {
+    "postcss": "8.5.25",
+    "sharp": "0.35.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "postcss": "8.5.25",
+    "sharp": "0.35.3"
+  }
+}
